@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTF — Premium Athletic Streetwear</title>
+  <meta name="description" content="OTF: Premium athletic streetwear engineered for performance and built for style.">
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <section class="hero">
+    <div>
+      <h1>OTF</h1>
+      <p>Premium Athletic Streetwear</p>
+      <a href="products.html" class="btn btn-primary">Shop Now →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:30px">
+        <h2 class="section-title" style="margin-bottom:0">Featured</h2>
+        <a href="products.html" style="color:var(--primary);text-transform:uppercase;letter-spacing:2px;font-size:0.85rem">View All</a>
+      </div>
+      <div class="product-grid" id="featured-products"></div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="container">
+      <h2>Built Different</h2>
+      <p>Every piece is engineered for peak performance and uncompromising style. No shortcuts, no excuses.</p>
+      <a href="about.html" class="btn btn-outline">Our Story →</a>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="global.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('featured-products');
+      const featured = products.filter(p => p.featured);
+      grid.innerHTML = featured.map(productCardHTML).join('');
+    });
+  </script>
+</body>
+</html>

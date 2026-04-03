@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — OTF</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="container cart-page">
+    <div class="page-header">
+      <h1>Your Cart</h1>
+    </div>
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="global.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl = document.getElementById('cart-items');
+      const summaryEl = document.getElementById('cart-summary');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="cart-empty"><p>Your cart is empty</p><br><a href="products.html" class="btn btn-outline">Continue Shopping</a></div>';
+        summaryEl.innerHTML = '';
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        if (!product) return '';
+        return `
+          <div class="cart-item">
+            <img src="${product.image}" alt="${product.name}">
+            <div class="item-info">
+              <div class="item-name">${product.name}</div>
+              <div class="item-size">Size: ${item.size}</div>
+            </div>
+            <div class="qty-controls">
+              <button onclick="changeQty(${item.id}, '${item.size}', -1)">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQty(${item.id}, '${item.size}', 1)">+</button>
+            </div>
+            <div class="item-price">$${(product.price * item.quantity).toFixed(2)}</div>
+            <button class="btn btn-danger" onclick="removeAndRender(${item.id}, '${item.size}')">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      const total = getCartTotal();
+      summaryEl.innerHTML = `
+        <div class="cart-summary">
+          <div class="total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+          <a href="checkout.html" class="btn btn-primary" style="width:100%;text-align:center;display:block">Proceed to Checkout</a>
+        </div>
+      `;
+    }
+
+    function changeQty(id, size, change) {
+      updateQuantity(id, size, change);
+      renderCart();
+    }
+
+    function removeAndRender(id, size) {
+      removeFromCart(id, size);
+      renderCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — OTF</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="login-page">
+    <div class="login-box">
+      <div class="logo-text">OTF</div>
+      <h1>Sign In</h1>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group"><label>Email</label><input type="email" id="login-email" required></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-pass" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px">Login</button>
+      </form>
+      <p style="text-align:center;margin-top:20px;color:var(--text-muted);font-size:0.85rem">
+        Don't have an account? <a href="#" style="color:var(--primary)" onclick="showToast('Registration coming soon!')">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="global.js"></script>
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      localStorage.setItem('otf-user', JSON.stringify({ email }));
+      showToast('Logged in successfully!');
+      setTimeout(() => window.location.href = 'index.html', 1500);
+    }
+  </script>
+</body>
+</html>

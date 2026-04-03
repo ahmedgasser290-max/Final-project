@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — OTF</title>
+  <link rel="stylesheet" href="global.css">
+  <style>
+    .success-message { text-align: center; padding: 60px 20px; }
+    .success-message h2 { color: var(--primary); font-size: 2rem; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="container checkout-page">
+    <div class="page-header">
+      <h1>Checkout</h1>
+    </div>
+
+    <div id="checkout-content"></div>
+    <div id="success-msg" style="display:none">
+      <div class="success-message">
+        <h2>Order Confirmed! ✓</h2>
+        <p style="color:var(--text-muted);margin-bottom:30px">Thank you for your purchase. Your order is being processed.</p>
+        <a href="index.html" class="btn btn-primary">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="global.js"></script>
+  <script>
+    function renderCheckout() {
+      const cart = getCart();
+      const content = document.getElementById('checkout-content');
+
+      if (cart.length === 0) {
+        content.innerHTML = '<div class="cart-empty"><p>Your cart is empty</p><br><a href="products.html" class="btn btn-outline">Shop Now</a></div>';
+        return;
+      }
+
+      const total = getCartTotal();
+      const itemsHTML = cart.map(item => {
+        const p = products.find(pr => pr.id === item.id);
+        return p ? `<div class="order-summary-item"><span>${p.name} (${item.size}) x${item.quantity}</span><span>$${(p.price * item.quantity).toFixed(2)}</span></div>` : '';
+      }).join('');
+
+      content.innerHTML = `
+        <div class="checkout-grid">
+          <div>
+            <h2 style="font-size:1.2rem;margin-bottom:20px;text-transform:uppercase;letter-spacing:2px">Shipping Details</h2>
+            <form id="checkout-form" onsubmit="placeOrder(event)">
+              <div class="form-grid">
+                <div class="form-group"><label>First Name</label><input type="text" required></div>
+                <div class="form-group"><label>Last Name</label><input type="text" required></div>
+              </div>
+              <div class="form-group"><label>Email</label><input type="email" required></div>
+              <div class="form-group"><label>Address</label><input type="text" required></div>
+              <div class="form-grid">
+                <div class="form-group"><label>City</label><input type="text" required></div>
+                <div class="form-group"><label>Zip Code</label><input type="text" required></div>
+              </div>
+              <div class="form-group"><label>Country</label><input type="text" required></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px">Place Order — $${total.toFixed(2)}</button>
+            </form>
+          </div>
+          <div>
+            <h2 style="font-size:1.2rem;margin-bottom:20px;text-transform:uppercase;letter-spacing:2px">Order Summary</h2>
+            ${itemsHTML}
+            <div class="order-summary-item" style="font-weight:700;font-size:1.1rem;border:none;margin-top:10px">
+              <span>Total</span><span style="color:var(--primary)">$${total.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      clearCart();
+      document.getElementById('checkout-content').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCheckout);
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — OTF</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="container">
+    <!-- Product List View -->
+    <div id="product-list-view">
+      <div class="page-header">
+        <h1>Shop</h1>
+      </div>
+      <div class="category-filters" id="category-filters"></div>
+      <div class="product-grid" id="products-grid"></div>
+    </div>
+
+    <!-- Product Detail View -->
+    <div id="product-detail-view" style="display:none">
+      <div class="product-detail" id="product-detail"></div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="global.js"></script>
+  <script>
+    let selectedSize = '';
+
+    function showProducts(category) {
+      const grid = document.getElementById('products-grid');
+      const filtered = category === 'All' ? products : products.filter(p => p.category === category);
+      grid.innerHTML = filtered.map(productCardHTML).join('');
+
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === category);
+      });
+    }
+
+    function showDetail(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      selectedSize = '';
+
+      document.getElementById('product-list-view').style.display = 'none';
+      document.getElementById('product-detail-view').style.display = 'block';
+
+      document.getElementById('product-detail').innerHTML = `
+        <div>
+          <img src="${product.image}" alt="${product.name}">
+        </div>
+        <div class="detail-info">
+          <p class="category-tag" style="color:var(--primary);text-transform:uppercase;letter-spacing:2px;font-size:0.75rem;margin-bottom:10px">${product.category}</p>
+          <h1>${product.name}</h1>
+          <div class="detail-price">$${product.price.toFixed(2)}</div>
+          <p class="detail-desc">${product.description}</p>
+          <p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:10px">Select Size</p>
+          <div class="size-options">
+            ${product.sizes.map(s => `<button class="size-btn" onclick="selectSize('${s}', this)">${s}</button>`).join('')}
+          </div>
+          <button class="btn btn-primary" onclick="addToCart(${product.id}, selectedSize)">Add to Cart</button>
+          <br><br>
+          <a href="products.html" style="color:var(--primary);font-size:0.85rem">← Back to Shop</a>
+        </div>
+      `;
+    }
+
+    function selectSize(size, btn) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check for product detail
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (id) {
+        showDetail(parseInt(id));
+        return;
+      }
+
+      // Category filters
+      const filtersEl = document.getElementById('category-filters');
+      filtersEl.innerHTML = categories.map(c =>
+        `<button class="category-btn ${c === 'All' ? 'active' : ''}" onclick="showProducts('${c}')">${c}</button>`
+      ).join('');
+
+      showProducts('All');
+    });
+  </script>
+</body>
+</html>
